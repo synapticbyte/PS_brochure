@@ -1,0 +1,558 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>PLATESTORM - The Revolution</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+            background: #000;
+            color: #fff;
+            overflow-x: hidden;
+        }
+        
+        .page {
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            position: relative;
+            padding: 60px 20px;
+            overflow: hidden;
+        }
+        
+        /* Hero Section */
+        .hero {
+            background: linear-gradient(135deg, #0f0f0f 0%, #1a1a1a 100%);
+            position: relative;
+        }
+        
+        .hero::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            left: -50%;
+            width: 200%;
+            height: 200%;
+            background: radial-gradient(circle, rgba(0,123,255,0.1) 0%, transparent 70%);
+            animation: rotate 20s linear infinite;
+        }
+        
+        @keyframes rotate {
+            to { transform: rotate(360deg); }
+        }
+        
+        .hero-title {
+            font-size: clamp(4rem, 10vw, 8rem);
+            font-weight: 900;
+            letter-spacing: -0.02em;
+            background: linear-gradient(135deg, #007bff 0%, #00ffcc 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            animation: glow 2s ease-in-out infinite alternate;
+            z-index: 2;
+            position: relative;
+        }
+        
+        @keyframes glow {
+            from { filter: drop-shadow(0 0 20px rgba(0,123,255,0.5)); }
+            to { filter: drop-shadow(0 0 30px rgba(0,255,204,0.8)); }
+        }
+        
+        .subtitle {
+            font-size: 1.5rem;
+            color: #888;
+            margin-top: 20px;
+            letter-spacing: 0.1em;
+            text-transform: uppercase;
+        }
+        
+        /* Statement Section */
+        .statement {
+            background: #0a0a0a;
+            text-align: center;
+        }
+        
+        .statement-text {
+            max-width: 800px;
+            font-size: 1.8rem;
+            line-height: 1.6;
+            color: #ccc;
+            margin: 40px auto;
+        }
+        
+        .statement-text strong {
+            color: #00ffcc;
+            font-weight: 700;
+        }
+        
+        /* Design Section */
+        .design-section {
+            background: linear-gradient(180deg, #0a0a0a 0%, #151515 100%);
+        }
+        
+        .section-label {
+            font-size: 1rem;
+            color: #007bff;
+            text-transform: uppercase;
+            letter-spacing: 0.2em;
+            margin-bottom: 20px;
+        }
+        
+        .section-title {
+            font-size: clamp(3rem, 8vw, 6rem);
+            font-weight: 900;
+            margin-bottom: 40px;
+            background: linear-gradient(90deg, #fff 0%, #007bff 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+        
+        .feature-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 40px;
+            max-width: 1200px;
+            margin: 60px auto;
+        }
+        
+        .feature-card {
+            background: rgba(255,255,255,0.03);
+            border: 1px solid rgba(255,255,255,0.1);
+            border-radius: 20px;
+            padding: 40px;
+            backdrop-filter: blur(10px);
+            transition: all 0.3s ease;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .feature-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 4px;
+            background: linear-gradient(90deg, #007bff 0%, #00ffcc 100%);
+        }
+        
+        .feature-card:hover {
+            transform: translateY(-10px);
+            background: rgba(255,255,255,0.05);
+            box-shadow: 0 20px 40px rgba(0,123,255,0.2);
+        }
+        
+        .feature-icon {
+            width: 60px;
+            height: 60px;
+            background: linear-gradient(135deg, #007bff 0%, #00ffcc 100%);
+            border-radius: 15px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 2rem;
+            margin-bottom: 20px;
+        }
+        
+        .feature-title {
+            font-size: 1.5rem;
+            font-weight: 700;
+            margin-bottom: 15px;
+            color: #fff;
+        }
+        
+        .feature-description {
+            color: #888;
+            line-height: 1.6;
+        }
+        
+        /* Tech Specs */
+        .specs-section {
+            background: #000;
+            position: relative;
+        }
+        
+        .specs-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 30px;
+            max-width: 1200px;
+            margin: 60px auto;
+        }
+        
+        .spec-item {
+            text-align: center;
+            padding: 30px;
+            background: linear-gradient(135deg, rgba(0,123,255,0.1) 0%, rgba(0,255,204,0.05) 100%);
+            border-radius: 15px;
+            border: 1px solid rgba(255,255,255,0.1);
+            transition: all 0.3s ease;
+        }
+        
+        .spec-item:hover {
+            transform: scale(1.05);
+            border-color: #00ffcc;
+        }
+        
+        .spec-value {
+            font-size: 3rem;
+            font-weight: 900;
+            background: linear-gradient(135deg, #007bff 0%, #00ffcc 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+        
+        .spec-label {
+            color: #666;
+            margin-top: 10px;
+            text-transform: uppercase;
+            letter-spacing: 0.1em;
+            font-size: 0.9rem;
+        }
+        
+        /* Revolution Section */
+        .revolution {
+            background: linear-gradient(135deg, #0a0a0a 0%, #1a1a1a 100%);
+            text-align: center;
+        }
+        
+        .revolution-text {
+            max-width: 900px;
+            margin: 40px auto;
+        }
+        
+        .revolution-text p {
+            font-size: 1.3rem;
+            line-height: 1.8;
+            color: #aaa;
+            margin-bottom: 30px;
+        }
+        
+        .cta-button {
+            display: inline-block;
+            padding: 20px 60px;
+            background: linear-gradient(135deg, #007bff 0%, #00ffcc 100%);
+            color: #000;
+            text-decoration: none;
+            font-weight: 700;
+            font-size: 1.2rem;
+            border-radius: 50px;
+            transition: all 0.3s ease;
+            text-transform: uppercase;
+            letter-spacing: 0.1em;
+            margin-top: 40px;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .cta-button::before {
+            content: '';
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            width: 0;
+            height: 0;
+            background: rgba(255,255,255,0.3);
+            border-radius: 50%;
+            transform: translate(-50%, -50%);
+            transition: width 0.5s, height 0.5s;
+        }
+        
+        .cta-button:hover::before {
+            width: 300px;
+            height: 300px;
+        }
+        
+        .cta-button:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 20px 40px rgba(0,123,255,0.3);
+        }
+        
+        /* Image Placeholder */
+        .image-placeholder {
+            width: 100%;
+            max-width: 800px;
+            height: 400px;
+            background: linear-gradient(135deg, rgba(0,123,255,0.1) 0%, rgba(0,255,204,0.1) 100%);
+            border: 2px solid rgba(255,255,255,0.1);
+            border-radius: 20px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 40px auto;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .image-placeholder::before {
+            content: '';
+            position: absolute;
+            top: -2px;
+            left: -2px;
+            right: -2px;
+            bottom: -2px;
+            background: linear-gradient(45deg, #007bff, #00ffcc, #007bff);
+            border-radius: 20px;
+            opacity: 0;
+            animation: borderGlow 3s ease-in-out infinite;
+            z-index: -1;
+        }
+        
+        @keyframes borderGlow {
+            0%, 100% { opacity: 0; }
+            50% { opacity: 0.5; }
+        }
+        
+        .placeholder-text {
+            color: #666;
+            font-size: 1.2rem;
+            text-transform: uppercase;
+            letter-spacing: 0.1em;
+        }
+        
+        /* Highlight Box */
+        .highlight-box {
+            background: linear-gradient(135deg, rgba(0,123,255,0.2) 0%, rgba(0,255,204,0.1) 100%);
+            border-left: 4px solid #00ffcc;
+            padding: 30px;
+            margin: 40px 0;
+            border-radius: 10px;
+        }
+        
+        .highlight-box h3 {
+            color: #00ffcc;
+            font-size: 1.5rem;
+            margin-bottom: 15px;
+        }
+        
+        .highlight-box p {
+            color: #ccc;
+            line-height: 1.6;
+        }
+        
+        /* Footer */
+        .footer {
+            background: #000;
+            padding: 40px 20px;
+            text-align: center;
+            border-top: 1px solid rgba(255,255,255,0.1);
+        }
+        
+        .footer-text {
+            color: #666;
+            font-size: 0.9rem;
+        }
+        
+        .footer-logo {
+            font-size: 2rem;
+            font-weight: 900;
+            background: linear-gradient(135deg, #007bff 0%, #00ffcc 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            margin-bottom: 20px;
+        }
+    </style>
+</head>
+<body>
+    <!-- Hero Page -->
+    <div class="page hero">
+        <h1 class="hero-title">PLATESTORM</h1>
+        <p class="subtitle">The Kitchen Revolution</p>
+    </div>
+    
+    <!-- Statement Page -->
+    <div class="page statement">
+        <div class="statement-text">
+            <p>'THE' Kitchen Solution.</p>
+            <p>What's that?</p>
+            <p>Just another dishwasher? <strong>No.</strong></p>
+            <p>It's a paradigm shift. A new standard.</p>
+            <p>The <strong>only one</strong> that matters.</p>
+            <p>And here's the thing about revolutionary solutions.</p>
+            <p>They don't just clean. They <strong>transform</strong>.</p>
+            <p>Forever. <strong>Period.</strong></p>
+        </div>
+    </div>
+    
+    <!-- The Design -->
+    <div class="page design-section">
+        <div class="section-label">The Innovation</div>
+        <h2 class="section-title">THE DESIGN</h2>
+        
+        <div class="image-placeholder">
+            <span class="placeholder-text">Platestorm 3D Render</span>
+        </div>
+        
+        <div class="statement-text">
+            <p>How do you revolutionize something as fundamental as dishwashing?</p>
+            <p>You <strong>reimagine</strong> it from the ground up. Only better.</p>
+            <p>The intelligent feeding system, the precision conveyor belt, the quadruple roller brush array - every element engineered for <strong>perfection</strong>.</p>
+        </div>
+    </div>
+    
+    <!-- Architecture -->
+    <div class="page design-section">
+        <div class="section-label">The Foundation</div>
+        <h2 class="section-title">THE ARCHITECTURE</h2>
+        
+        <div class="feature-grid">
+            <div class="feature-card">
+                <div class="feature-icon">⚙️</div>
+                <h3 class="feature-title">INTELLIGENT FEEDING</h3>
+                <p class="feature-description">Revolutionary helical corkscrew system inspired by cutting-edge vending technology. Multiple plates, zero jamming, maximum efficiency.</p>
+            </div>
+            
+            <div class="feature-card">
+                <div class="feature-icon">💧</div>
+                <h3 class="feature-title">HIGH-PRESSURE JETS</h3>
+                <p class="feature-description">Strategic spray points deliver targeted cleaning power. 40% less water consumption while achieving superior cleanliness.</p>
+            </div>
+            
+            <div class="feature-card">
+                <div class="feature-icon">🔄</div>
+                <h3 class="feature-title">QUADRUPLE BRUSH ARRAY</h3>
+                <p class="feature-description">Four-way cleaning action ensures complete surface coverage. No spot untouched, no compromise on hygiene.</p>
+            </div>
+            
+            <div class="feature-card">
+                <div class="feature-icon">🎯</div>
+                <h3 class="feature-title">PRECISION DISPENSING</h3>
+                <p class="feature-description">Smart soap dispensers calculate optimal cleaning agent amounts. 30% reduction in waste, 100% cleaning efficacy.</p>
+            </div>
+            
+            <div class="feature-card">
+                <div class="feature-icon">🤖</div>
+                <h3 class="feature-title">ARDUINO INTELLIGENCE</h3>
+                <p class="feature-description">Smart sensors and automated controls ensure consistent performance. Set it and forget it simplicity.</p>
+            </div>
+            
+            <div class="feature-card">
+                <div class="feature-icon">✨</div>
+                <h3 class="feature-title">FINAL RINSE PERFECTION</h3>
+                <p class="feature-description">High-pressure final rinse station removes every trace of soap. Delivers sanitized, spot-free plates ready for immediate use.</p>
+            </div>
+        </div>
+    </div>
+    
+    <!-- Specifications -->
+    <div class="page specs-section">
+        <div class="section-label">The Numbers</div>
+        <h2 class="section-title">THE PERFORMANCE</h2>
+        
+        <div class="specs-grid">
+            <div class="spec-item">
+                <div class="spec-value">240</div>
+                <div class="spec-label">Plates Per Hour</div>
+            </div>
+            
+            <div class="spec-item">
+                <div class="spec-value">40%</div>
+                <div class="spec-label">Less Water Usage</div>
+            </div>
+            
+            <div class="spec-item">
+                <div class="spec-value">1</div>
+                <div class="spec-label">Operator Required</div>
+            </div>
+            
+            <div class="spec-item">
+                <div class="spec-value">70dB</div>
+                <div class="spec-label">Whisper Quiet</div>
+            </div>
+            
+            <div class="spec-item">
+                <div class="spec-value">30%</div>
+                <div class="spec-label">Chemical Savings</div>
+            </div>
+            
+            <div class="spec-item">
+                <div class="spec-value">99.9%</div>
+                <div class="spec-label">Hygiene Guarantee</div>
+            </div>
+        </div>
+        
+        <div class="image-placeholder">
+            <span class="placeholder-text">Component Assembly View</span>
+        </div>
+    </div>
+    
+    <!-- The Revolution -->
+    <div class="page revolution">
+        <div class="section-label">The Impact</div>
+        <h2 class="section-title">THE REVOLUTION</h2>
+        
+        <div class="revolution-text">
+            <p>In every large-scale kitchen, there's a problem that's been ignored for too long.</p>
+            <p>Manual labor. Time consumption. Inconsistent hygiene. Worker fatigue.</p>
+            <p><strong>Until now.</strong></p>
+            
+            <div class="highlight-box">
+                <h3>Why PLATESTORM?</h3>
+                <p>Because your kitchen deserves more than just clean plates. It deserves a solution that respects your workers, your time, and your standards. A solution that doesn't just wash dishes – it elevates your entire operation.</p>
+            </div>
+            
+            <p>Compact footprint. <strong>Massive impact.</strong></p>
+            <p>Simple operation. <strong>Sophisticated results.</strong></p>
+            <p>One-time investment. <strong>Lifetime transformation.</strong></p>
+        </div>
+        
+        <div class="image-placeholder">
+            <span class="placeholder-text">Platestorm in Action</span>
+        </div>
+        
+        <a href="#" class="cta-button">Join the Revolution</a>
+    </div>
+    
+    <!-- Technical Excellence -->
+    <div class="page design-section">
+        <div class="section-label">The Engineering</div>
+        <h2 class="section-title">BUILT TO LAST</h2>
+        
+        <div class="feature-grid">
+            <div class="feature-card">
+                <div class="feature-icon">📐</div>
+                <h3 class="feature-title">COMPACT DESIGN</h3>
+                <p class="feature-description">3ft × 2ft × 2ft footprint. Fits anywhere, transforms everything. Space-saving design without compromising on capacity.</p>
+            </div>
+            
+            <div class="feature-card">
+                <div class="feature-icon">⚡</div>
+                <h3 class="feature-title">EFFICIENT POWER</h3>
+                <p class="feature-description">220V operation with 1kW motor. Standard electrical requirements, extraordinary performance.</p>
+            </div>
+            
+            <div class="feature-card">
+                <div class="feature-icon">🛡️</div>
+                <h3 class="feature-title">ROBUST BUILD</h3>
+                <p class="feature-description">Industrial-grade steel construction. Built for 24/7 operation in demanding kitchen environments.</p>
+            </div>
+        </div>
+        
+        <div class="highlight-box" style="max-width: 800px; margin: 40px auto;">
+            <h3>The Bottom Line</h3>
+            <p>PLATESTORM isn't just a machine. It's an investment in your kitchen's future. It's dignity for your workers. It's consistency for your operations. It's peace of mind for your management.</p>
+        </div>
+    </div>
+    
+    <!-- Footer -->
+    <div class="footer">
+        <div class="footer-logo">PLATESTORM</div>
+        <p class="footer-text">Engineered by students who understand real kitchen challenges.</p>
+        <p class="footer-text">Guided by Dr. Sudhanshu Kumar & Dr. Ashish Das</p>
+        <p class="footer-text" style="margin-top: 20px; color: #00ffcc;">The Future of Kitchen Operations Starts Here.</p>
+    </div>
+</body>
+</html>
